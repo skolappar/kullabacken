@@ -1,6 +1,9 @@
 // Kullabacken — Marres bil i backarna
 // Fysik: fart, acceleration, gravitation. Ingen krasch, bara lek.
 
+// Skolappar's snippet (kotten.js from skolappar.org) counts rounds for class mode; nothing else is sent
+const report = (name, value) => window.skolappar?.event(name, value);
+
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 let W = 1280, H = 720, DPR = 1;
@@ -38,6 +41,7 @@ let brakeV = 0, wasBrake = false;
 const cam = { x: 0, y: 0 };
 let stars = [], parts = [], score = 0, dist = 0, t0 = performance.now(), time = 0;
 let celebrating = 0, hintT = 0;
+let roundOn = false;   // a round = driving until the next ten stars
 
 function addStars(upto) {
   for (let x = 380 + stars.length * 340; x < upto + W; x += 340) {
@@ -114,6 +118,7 @@ function engineSound() { engineUpdate(); }
 // --- vältan ---------------------------------------------------
 function startKrasch(dir) {
   krasch = { t: 0, dir: dir, said: false };
+  report('hint');   // the car tipped over: the child tries again
   tipTime = 0;
   if (Math.abs(car.v) < 40) car.v = 0;
   celebrating = 0;
@@ -188,6 +193,7 @@ function update(dt) {
     }
     if (krasch.t > 2.3) { krasch = null; pitch = 0; tipTime = 0; invuln = 1.4; holdT = 0; }
   } else {
+    if (gas && !roundOn) { roundOn = true; report('round_start'); }
     const slope = slopeAt(car.x);
     const theta = Math.atan(slope);
     let a = 0;
@@ -243,7 +249,7 @@ function update(dt) {
     if (!s.taken && Math.abs(s.wx - car.x) < 50) {
       s.taken = true; score++;
       tone(880, 0.12, 0.09, 'triangle', 1320);
-      if (score % 10 === 0) { celebrating = 2.2; speak(score + ' stjärnor!'); tone(1180, 0.2, 0.05, 'sine'); }
+      if (score % 10 === 0) { roundOn = false; report('round_done'); celebrating = 2.2; speak(score + ' stjärnor!'); tone(1180, 0.2, 0.05, 'sine'); }
     }
   }
   parts = parts.filter(function (p) {
