@@ -18,6 +18,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kullabacken">
 <meta name="theme-color" content="#cfe9f6">
+<meta name="skolappar:version" content="13">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <script src="https://www.skolappar.org/kotten.js" defer></script>
@@ -28,9 +29,9 @@
   #wrap { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
   canvas { display:block; touch-action:none; }
   #ui { position:fixed; inset:0; pointer-events:none; }
-  .btn { position:absolute; bottom:4vh; width:min(22vh,38vw); height:min(22vh,38vw); max-width:170px; max-height:170px;
+  .btn { position:absolute; bottom:max(4vh, 40px); /* above the Lgr22 badge */ width:min(22vh,38vw); height:min(22vh,38vw); max-width:170px; max-height:170px;
     border-radius:50%; pointer-events:auto; display:flex; align-items:center; justify-content:center;
-    font-size:calc(2.6vh + 9px); font-weight:bold; color:#fff; box-shadow:0 8px 0 rgba(0,0,0,.18);
+    font-size:min(calc(2.6vh + 9px), calc(min(22vh, 38vw, 170px) * 0.16)); /* the word fits inside the circle */ font-weight:bold; color:#fff; box-shadow:0 8px 0 rgba(0,0,0,.18);
     transition: transform .06s; }
   .btn:active, .btn.down { transform: translateY(5px); box-shadow:0 3px 0 rgba(0,0,0,.18); }
   #gas { left:4vh; background:#5ec48a; border:6px solid #fff; }

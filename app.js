@@ -507,7 +507,7 @@ function drawHUD() {
   ctx.font = 'bold 15px "Trebuchet MS", sans-serif';  ctx.fillStyle = '#a08e80';
   ctx.fillText('km/h', hudX + 128, hudY + 68);
   // fartbar
-  const bw = 112, k = Math.min(1, Math.abs(car.v) / 880);
+  const bw = 92, k = Math.min(1, Math.abs(car.v) / 880);
   ctx.fillStyle = '#eee3d6'; roundRect(hudX + 88, hudY + 40, bw, 12, 6); ctx.fill();
   ctx.fillStyle = k > 0.8 ? '#ef8064' : '#63bda8'; roundRect(hudX + 88, hudY + 40, Math.max(6, bw * k), 12, 6); ctx.fill();
 
